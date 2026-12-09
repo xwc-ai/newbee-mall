@@ -204,3 +204,24 @@ newbee-mall 项目是一套电商系统，包括 newbee-mall 商城系统及 new
 - [VincentGarreau](https://github.com/VincentGarreau/particles.js)
 - [Vue](https://github.com/vuejs/vue)
 - [Vant](https://github.com/youzan/vant)
+
+## 本地运行前的配置
+
+数据库与 Redis 的密码不写在配置文件里，而是从环境变量读取。首次运行前需要设置以下两个环境变量：
+
+- `DB_PASSWORD`：本机 MySQL 的密码（`application.properties` 中 `spring.datasource.password` 引用）
+- `REDIS_PASSWORD`：Redis 的密码（`spring.redis.password` 引用）
+
+PowerShell 设置方式（把尖括号内容换成实际值，不要带引号提交到任何文件）：
+
+```powershell
+# 当前窗口临时生效
+$env:DB_PASSWORD = "<你的MySQL密码>"
+$env:REDIS_PASSWORD = "<你的Redis密码>"
+
+# 永久生效（写入用户级环境变量，重开终端后仍可用）
+[Environment]::SetEnvironmentVariable("DB_PASSWORD", "<你的MySQL密码>", "User")
+[Environment]::SetEnvironmentVariable("REDIS_PASSWORD", "<你的Redis密码>", "User")
+```
+
+设置完成后需要完全关闭并重新打开 IDEA（或重启终端），新进程才能读到变量；否则启动时会报数据库认证失败。Redis 地址默认是 `192.168.42.128:6379`，如果本机 VMware 虚拟机没开，首页会因 Redis 连接超时变慢（约 20 秒后降级到数据库），属于已知现象。

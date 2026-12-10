@@ -56,6 +56,13 @@
         from tb_newbee_mall_goods_info
         where goods_name = #{goodsName,jdbcType=VARCHAR} and goods_category_id = #{goodsCategoryId,jdbcType=BIGINT}
     </select>
+    <select id="countByCategoryIds" resultType="int">
+        select count(*) from tb_newbee_mall_goods_info
+        where goods_category_id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
     <update id="updateStockNum">
         update tb_newbee_mall_goods_info
         set stock_num = stock_num - case goods_id

@@ -26,6 +26,11 @@ public interface NewBeeMallGoodsMapper {
 
     NewBeeMallGoods selectByCategoryIdAndName(@Param("goodsName") String goodsName, @Param("goodsCategoryId") Long goodsCategoryId);
 
+    /**
+     * 统计挂在 ids 这些分类下的商品数量
+     */
+    int countByCategoryIds(@Param("ids") Integer[] ids);
+
     int updateByPrimaryKeySelective(NewBeeMallGoods record);
 
     int updateByPrimaryKeyWithBLOBs(NewBeeMallGoods record);

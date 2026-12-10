@@ -31,7 +31,12 @@ public interface NewBeeMallCategoryService {
 
     GoodsCategory getGoodsCategoryById(Long id);
 
-    Boolean deleteBatch(Integer[] ids);
+    /**
+     * 批量删除分类；分类下还有子分类或商品时拒绝删除
+     *
+     * @return 成功返回 success，否则返回拒绝原因
+     */
+    String deleteBatch(Integer[] ids);
 
     /**
      * 返回分类数据(首页调用)

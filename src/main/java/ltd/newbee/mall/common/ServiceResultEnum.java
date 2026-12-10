@@ -37,6 +37,10 @@ public enum ServiceResultEnum {
 
     GOODS_CATEGORY_ERROR("分类数据异常！"),
 
+    CATEGORY_HAS_CHILDREN("该分类下存在子分类，请先删除子分类！"),
+
+    CATEGORY_HAS_GOODS("该分类下存在商品，请先移除或删除对应商品！"),
+
     SAME_GOODS_EXIST("已存在相同的商品信息！"),
 
     GOODS_NOT_EXIST("商品不存在！"),

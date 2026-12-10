@@ -16,6 +16,7 @@ import ltd.newbee.mall.controller.vo.SearchPageCategoryVO;
 import ltd.newbee.mall.controller.vo.SecondLevelCategoryVO;
 import ltd.newbee.mall.controller.vo.ThirdLevelCategoryVO;
 import ltd.newbee.mall.dao.GoodsCategoryMapper;
+import ltd.newbee.mall.dao.NewBeeMallGoodsMapper;
 import ltd.newbee.mall.entity.GoodsCategory;
 import ltd.newbee.mall.service.NewBeeMallCategoryService;
 import ltd.newbee.mall.util.BeanUtil;
@@ -44,6 +45,9 @@ public class NewBeeMallCategoryServiceImpl implements NewBeeMallCategoryService 
 
     @Autowired
     private GoodsCategoryMapper goodsCategoryMapper;
+
+    @Autowired
+    private NewBeeMallGoodsMapper goodsMapper;
 
     @Override
     public PageResult getCategorisPage(PageQueryUtil pageUtil) {
@@ -91,16 +95,24 @@ public class NewBeeMallCategoryServiceImpl implements NewBeeMallCategoryService 
     }
 
     @Override
-    public Boolean deleteBatch(Integer[] ids) {
+    public String deleteBatch(Integer[] ids) {
         if (ids.length < 1) {
-            return false;
+            return ServiceResultEnum.ERROR.getResult();
+        }
+        //删除前校验：这些分类下是否还有不在本次删除范围内的子分类
+        if (goodsCategoryMapper.countByParentIds(ids) > 0) {
+            return ServiceResultEnum.CATEGORY_HAS_CHILDREN.getResult();
+        }
+        //删除前校验：这些分类下是否还有商品
+        if (goodsMapper.countByCategoryIds(ids) > 0) {
+            return ServiceResultEnum.CATEGORY_HAS_GOODS.getResult();
         }
         //删除分类数据
-        boolean success = goodsCategoryMapper.deleteBatch(ids) > 0;
-        if (success) {
+        if (goodsCategoryMapper.deleteBatch(ids) > 0) {
             redisTemplate.delete(CATEGORY_INDEX_KEY);
+            return ServiceResultEnum.SUCCESS.getResult();
         }
-        return success;
+        return ServiceResultEnum.DB_ERROR.getResult();
     }
 
     @Override

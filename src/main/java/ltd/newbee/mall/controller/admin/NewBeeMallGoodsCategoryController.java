@@ -162,10 +162,11 @@ public class NewBeeMallGoodsCategoryController {
         if (ids.length < 1) {
             return ResultGenerator.genFailResult("参数异常！");
         }
-        if (newBeeMallCategoryService.deleteBatch(ids)) {
+        String result = newBeeMallCategoryService.deleteBatch(ids);
+        if (ServiceResultEnum.SUCCESS.getResult().equals(result)) {
             return ResultGenerator.genSuccessResult();
         } else {
-            return ResultGenerator.genFailResult("删除失败");
+            return ResultGenerator.genFailResult(result);
         }
     }
 

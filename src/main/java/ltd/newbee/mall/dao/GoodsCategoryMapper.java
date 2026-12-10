@@ -36,4 +36,9 @@ public interface GoodsCategoryMapper {
     int deleteBatch(Integer[] ids);
 
     List<GoodsCategory> selectByLevelAndParentIdsAndNumber(@Param("parentIds") List<Long> parentIds, @Param("categoryLevel") int categoryLevel, @Param("number") int number);
+
+    /**
+     * 统计 ids 下还有多少子分类（子分类本身不在 ids 里的才算）
+     */
+    int countByParentIds(@Param("ids") Integer[] ids);
 }

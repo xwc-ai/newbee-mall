@@ -75,6 +75,18 @@
             limit #{number}
         </if>
     </select>
+    <select id="countByParentIds" resultType="int">
+        select count(*) from tb_newbee_mall_goods_category
+        where is_deleted = 0
+        and parent_id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and category_id not in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
     <update id="deleteByPrimaryKey" parameterType="java.lang.Long">
     update tb_newbee_mall_goods_category set is_deleted=1
     where category_id = #{categoryId,jdbcType=BIGINT} and is_deleted=0

@@ -109,7 +109,12 @@ public class NewBeeMallCategoryServiceImpl implements NewBeeMallCategoryService 
         }
         //删除分类数据
         if (goodsCategoryMapper.deleteBatch(ids) > 0) {
-            redisTemplate.delete(CATEGORY_INDEX_KEY);
+            //缓存删除失败降级：DB 已删成功，不能因 Redis 故障让整个删除操作失败（与读路径降级同口径）
+            try {
+                redisTemplate.delete(CATEGORY_INDEX_KEY);
+            } catch (Exception e) {
+                log.warn("Redis 删除失败，忽略，key={}", CATEGORY_INDEX_KEY, e);
+            }
             return ServiceResultEnum.SUCCESS.getResult();
         }
         return ServiceResultEnum.DB_ERROR.getResult();

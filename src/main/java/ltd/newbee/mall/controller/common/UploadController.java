@@ -8,7 +8,7 @@
  */
 package ltd.newbee.mall.controller.common;
 
-import ltd.newbee.mall.common.Constants;
+import ltd.newbee.mall.config.UploadProperties;
 import ltd.newbee.mall.util.NewBeeMallUtils;
 import ltd.newbee.mall.util.Result;
 import ltd.newbee.mall.util.ResultGenerator;
@@ -45,6 +45,8 @@ public class UploadController {
 
     @Autowired
     private StandardServletMultipartResolver standardServletMultipartResolver;
+    @Autowired
+    private UploadProperties uploadProperties;
 
     @PostMapping({"/upload/file"})
     @ResponseBody
@@ -61,9 +63,10 @@ public class UploadController {
         StringBuilder tempName = new StringBuilder();
         tempName.append(sdf.format(new Date())).append(r.nextInt(100)).append(suffixName);
         String newFileName = tempName.toString();
-        File fileDirectory = new File(Constants.FILE_UPLOAD_DIC);
+        String uploadDic = uploadProperties.getDic();
+        File fileDirectory = new File(uploadDic);
         //创建文件
-        File destFile = new File(Constants.FILE_UPLOAD_DIC + newFileName);
+        File destFile = new File(uploadDic + newFileName);
         try {
             if (!fileDirectory.exists()) {
                 if (!fileDirectory.mkdir()) {
@@ -117,9 +120,10 @@ public class UploadController {
             StringBuilder tempName = new StringBuilder();
             tempName.append(sdf.format(new Date())).append(r.nextInt(100)).append(suffixName);
             String newFileName = tempName.toString();
-            File fileDirectory = new File(Constants.FILE_UPLOAD_DIC);
+            String uploadDic = uploadProperties.getDic();
+            File fileDirectory = new File(uploadDic);
             //创建文件
-            File destFile = new File(Constants.FILE_UPLOAD_DIC + newFileName);
+            File destFile = new File(uploadDic + newFileName);
             try {
                 if (!fileDirectory.exists()) {
                     if (!fileDirectory.mkdir()) {
